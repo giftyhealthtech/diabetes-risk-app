@@ -207,7 +207,7 @@ function App() {
 
       <main id="home">
         <section className="intro" aria-labelledby="page-title">
-          <p className="eyebrow">EDUCATIONAL HEALTH TOOL</p>
+          <p className="eyebrow">DIABETES RISK EXPLORER</p>
           <h1 id="page-title">Understand your health. Explore your risk.</h1>
           <p className="intro-copy">
             Complete a short health assessment to explore a survey-based diabetes classification
@@ -374,7 +374,7 @@ function App() {
             <section className="result-card" aria-labelledby="result-title">
               <p className="eyebrow assessment-eyebrow">YOUR ASSESSMENT</p>
               <h2 id="result-title">
-                Your result will appear here
+                {result ? 'Assessment result' : 'Result appear here'}
               </h2>
               {result ? (
                 <div className="result-content" aria-live="polite">
@@ -406,7 +406,7 @@ function App() {
                 </div>
               ) : (
                 <p className="empty-result">
-                  Your result will appear here after you complete the form.
+                  Complete the form to see your result here.
                 </p>
               )}
               {isLoading && <p className="loading-note" role="status">Contacting the prediction service…</p>}
@@ -417,10 +417,11 @@ function App() {
               <div>
                 <h2 id="disclaimer-title">About this assessment</h2>
                 <p>
-                  This educational tool classifies self-reported diabetes status
-                  from survey data. It is not a medical diagnostic tool and must
-                  not be used to diagnose diabetes or guide treatment decisions.
-                  Consult a qualified healthcare professional for medical advice.
+                  This is a health education tool that uses the 2024 CDC BRFSS
+                  public dataset, collected through surveys from U.S. adults. It
+                  is not a medical diagnostic tool and must not be used to
+                  diagnose diabetes or guide treatment decisions. Consult a
+                  qualified healthcare professional for medical advice.
                 </p>
               </div>
             </section>

@@ -102,6 +102,9 @@ describe('prediction workflow', () => {
       )
     })
     expect(await screen.findByText('1.83%')).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Assessment result' }),
+    ).toBeInTheDocument()
     expect(screen.getByText('Diabetes', { selector: 'span' })).toBeInTheDocument()
     expect(screen.getByText('0', { selector: 'strong' })).toBeInTheDocument()
     expect(screen.getByText('A sample model explanation.')).toBeInTheDocument()
@@ -231,11 +234,17 @@ describe('prediction workflow', () => {
     expect(screen.getByRole('button', { name: /calculate my estimate/i })).toBeInTheDocument()
     expect(
       screen.getByRole('heading', {
-        name: 'Your result will appear here',
+        name: 'Result appear here',
       }),
     ).toBeInTheDocument()
+    expect(screen.getByText('DIABETES RISK EXPLORER')).toBeInTheDocument()
     expect(screen.getByText('YOUR ASSESSMENT')).toHaveClass('assessment-eyebrow')
     expect(screen.getByRole('heading', { name: 'About this assessment' })).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'This is a health education tool that uses the 2024 CDC BRFSS public dataset, collected through surveys from U.S. adults. It is not a medical diagnostic tool and must not be used to diagnose diabetes or guide treatment decisions. Consult a qualified healthcare professional for medical advice.',
+      ),
+    ).toBeInTheDocument()
     expect(screen.getByRole('option', { name: '18–24' })).toBeInTheDocument()
     expect(screen.getByRole('option', { name: '80+' })).toBeInTheDocument()
     expect(screen.getByRole('option', { name: 'Excellent' })).toBeInTheDocument()
