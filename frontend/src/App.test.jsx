@@ -133,7 +133,6 @@ describe('prediction workflow', () => {
 
     expect(screen.getByRole('button', { name: /preparing the model/i })).toBeDisabled()
     expect(screen.getByRole('status')).toHaveTextContent('Contacting the prediction service')
-    expect(fetch).toHaveBeenCalledWith('/api/warmup/status')
     expect(fetch).toHaveBeenCalledWith(
       '/api/predict',
       expect.objectContaining({

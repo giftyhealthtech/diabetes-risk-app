@@ -67,7 +67,7 @@ def is_model_ready() -> bool:
     return _model_ready.is_set()
 
 
-def wait_for_model_ready(timeout: int = 300) -> bool:
+def wait_for_model_ready(timeout: int = 180) -> bool:
     """
     Keep contacting the model API until the actual ML model is ready.
 
@@ -150,27 +150,48 @@ def get_prediction(payload: dict[str, Any]) -> dict[str, Any]:
     outcome = "failure"
 
     try:
-        # Wait for the actual ML model, not just the backend event.
-        if not wait_for_model_ready(timeout=300):
+        start_model_warmup()
+
+        if not is_model_ready() and not wait_for_model_ready(timeout=180):
             raise PredictionAPIError(
-                "The prediction model is still unavailable. "
-                "Please try again shortly."
+                "Prediction API unavailable: the prediction model is still unavailable "
+                "or did not respond. Please try again shortly."
             )
 
-        logger.info("Sending prediction request to model API.")
+        for attempt in range(2):
+            try:
+                logger.info(
+                    "Sending prediction request to model API. Attempt %s",
+                    attempt + 1,
+                )
 
-        response = httpx.post(
-            url,
-            json=payload,
-            timeout=settings.model_api_timeout,
+                response = httpx.post(
+                    url,
+                    json=payload,
+                    timeout=settings.model_api_timeout,
+                )
+                response.raise_for_status()
+
+                result = response.json()
+                outcome = "success"
+                return result
+
+            except httpx.HTTPError as exc:
+                logger.warning(
+                    "Prediction request attempt %s failed: %s",
+                    attempt + 1,
+                    exc,
+                )
+
+                if attempt == 0:
+                    start_model_warmup(force=True)
+                    if not wait_for_model_ready(timeout=180):
+                        break
+
+        raise PredictionAPIError(
+            "Prediction API unavailable: the prediction model is still unavailable "
+            "or did not respond. Please try again shortly."
         )
-
-        response.raise_for_status()
-
-        result = response.json()
-        outcome = "success"
-
-        return result
 
     except httpx.HTTPError as exc:
         logger.exception("Prediction request failed.")

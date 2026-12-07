@@ -13,7 +13,9 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The frontend serves the React app and proxies prediction requests to the FastAPI backend. On page load, it also pings the backend `/health` endpoint, which checks the model API and can take up to two minutes while Render wakes the model. The backend is also available at [http://localhost:8000](http://localhost:8000); `/health/live` checks only that the backend process is responsive.
+Open [http://localhost:3000](http://localhost:3000). The frontend serves the React app and proxies prediction requests to the FastAPI backend. On page load, it starts a backend model warm-up request. The backend is also available at [http://localhost:8000](http://localhost:8000); `/health/live` checks only that the backend process is responsive.
+
+The frontend starts model warm-up when the page opens, but prediction submissions no longer wait for a separate frontend readiness poll. The backend waits for the external model, retries a failed prediction after warm-up, and then returns a clear error if the model remains unavailable.
 
 Compose waits for the backend liveness check before starting the frontend. Set `FRONTEND_PORT` or `BACKEND_PORT` in `.env` to change the host ports, and `MODEL_API_URL` or `MODEL_API_TIMEOUT` to configure the upstream model request. The timeout defaults to 120 seconds to allow the model API to start from a cold state.
 
