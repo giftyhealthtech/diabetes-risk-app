@@ -294,6 +294,11 @@ main {
   font-size: 12px;
 }
 
+.result-value span {
+  color: var(--main-text);
+  font-weight: 700;
+}
+
 .bmi-preview strong {
   color: var(--primary);
   font-size: 26px;
@@ -411,6 +416,8 @@ main {
 
 .result-content > p {
   margin-top: 0;
+  color: var(--main-text);
+  font-size: 14px;
 }
 
 .loading-note {
@@ -446,8 +453,8 @@ main {
 
 .disclaimer-card p {
   margin: 7px 0 0;
-  color: var(--secondary-text);
-  font-size: 12px;
+  color: #241b1f;
+  font-size: 14px;
   line-height: 1.55;
 }
 
